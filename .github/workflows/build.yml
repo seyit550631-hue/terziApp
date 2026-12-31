@@ -6,6 +6,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -25,3 +27,6 @@ jobs:
         with:
           name: apk
           path: build/app/outputs/flutter-apk/app-release.apk
+      - run: gh release create v${{ github.run_number }} build/app/outputs/flutter-apk/app-release.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
